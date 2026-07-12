@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SDK（需自行从华为开发者官网下载）
+sdk/
+
+# 本地构建产物
+*.apk
+*.jar
+!src/**

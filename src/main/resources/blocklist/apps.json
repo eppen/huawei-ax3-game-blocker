@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "description": "游戏 App 特征域名（通过拦截其联网域名实现 App 级阻断）",
+  "apps": [
+    {
+      "id": "honor_of_kings",
+      "name": "王者荣耀",
+      "package": "com.tencent.tmgp.sgame",
+      "domains": ["pvp.qq.com", "sgame.qq.com", "game.qq.com", "gamedownload.qq.com"]
+    },
+    {
+      "id": "peace_elite",
+      "name": "和平精英",
+      "package": "com.tencent.tmgp.pubgmhd",
+      "domains": ["pubg.qq.com", "game.qq.com", "gamedownload.qq.com"]
+    },
+    {
+      "id": "genshin",
+      "name": "原神",
+      "package": "com.miHoYo.Yuanshen",
+      "domains": ["mihoyo.com", "hoyoverse.com", "yuanshen.com", "genshin.hoyoverse.com"]
+    },
+    {
+      "id": "honkai_star_rail",
+      "name": "崩坏：星穹铁道",
+      "package": "com.miHoYo.hkrpg",
+      "domains": ["mihoyo.com", "hoyoverse.com", "starrail.com"]
+    },
+    {
+      "id": "lol_mobile",
+      "name": "英雄联盟手游",
+      "package": "com.riotgames.league.wildrift",
+      "domains": ["lol.qq.com", "riotgames.com", "leagueoflegends.com"]
+    },
+    {
+      "id": "crossfire",
+      "name": "穿越火线",
+      "package": "com.tencent.tmgp.cf",
+      "domains": ["cf.qq.com", "game.qq.com"]
+    },
+    {
+      "id": "dnf_mobile",
+      "name": "地下城与勇士手游",
+      "package": "com.tencent.tmgp.dnf",
+      "domains": ["dnf.qq.com", "game.qq.com"]
+    },
+    {
+      "id": "onmyoji",
+      "name": "阴阳师",
+      "package": "com.netease.onmyoji",
+      "domains": ["yys.163.com", "onmyoji.netease.com", "netease.com"]
+    },
+    {
+      "id": "egg_party",
+      "name": "蛋仔派对",
+      "package": "com.netease.party",
+      "domains": ["party.163.com", "netease.com"]
+    },
+    {
+      "id": "identity_v",
+      "name": "第五人格",
+      "package": "com.netease.dwrg",
+      "domains": ["dwrg.163.com", "netease.com"]
+    },
+    {
+      "id": "mobile_legends",
+      "name": "Mobile Legends",
+      "package": "com.mobile.legends",
+      "domains": ["moonton.com", "mobilelegends.com"]
+    },
+    {
+      "id": "minecraft",
+      "name": "我的世界",
+      "package": "com.mojang.minecraftpe",
+      "domains": ["minecraft.net", "mojang.com"]
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "package": "com.roblox.client",
+      "domains": ["roblox.com", "rbxcdn.com"]
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "package": "com.valvesoftware.android.steam.community",
+      "domains": ["steampowered.com", "steamcommunity.com", "steamstatic.com"]
+    },
+    {
+      "id": "taptap",
+      "name": "TapTap",
+      "package": "com.taptap",
+      "domains": ["taptap.cn", "taptap.io", "taptap.com"]
+    },
+    {
+      "id": "4399",
+      "name": "4399游戏盒",
+      "package": "com.m4399.gamecenter",
+      "domains": ["4399.com", "4399.cn"]
+    },
+    {
+      "id": "douyin_game",
+      "name": "抖音小游戏",
+      "package": "com.ss.android.ugc.aweme",
+      "domains": ["minigame.zijieapi.com", "snssdk.com"]
+    },
+    {
+      "id": "wegame",
+      "name": "WeGame",
+      "package": "com.tencent.wegame",
+      "domains": ["wegame.com", "wegame.com.cn"]
+    },
+    {
+      "id": "valorant",
+      "name": "无畏契约",
+      "package": "com.riotgames.valorant",
+      "domains": ["valorant.com", "riotgames.com"]
+    },
+    {
+      "id": "naraka",
+      "name": "永劫无间",
+      "package": "com.netease.naraka",
+      "domains": ["naraka.163.com", "netease.com"]
+    }
+  ]
+}

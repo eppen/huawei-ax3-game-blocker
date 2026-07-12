@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "description": "游戏相关网站域名黑名单",
+  "categories": {
+    "game_platform": {
+      "name": "游戏平台",
+      "domains": [
+        "steampowered.com",
+        "steamcommunity.com",
+        "epicgames.com",
+        "origin.com",
+        "ea.com",
+        "ubisoft.com",
+        "uplay.com",
+        "gog.com",
+        "battle.net",
+        "blizzard.com",
+        "xbox.com",
+        "playstation.com",
+        "nintendo.com",
+        "wegame.com",
+        "wegame.com.cn",
+        "taptap.cn",
+        "taptap.io",
+        "taptap.com",
+        "4399.com",
+        "7k7k.com",
+        "17173.com",
+        "gamersky.com",
+        "3dmgame.com",
+        "游民星空.com",
+        "游侠网.com"
+      ]
+    },
+    "mobile_games": {
+      "name": "手游",
+      "domains": [
+        "pvp.qq.com",
+        "game.qq.com",
+        "gamecenter.qq.com",
+        "sgame.qq.com",
+        "lol.qq.com",
+        "cf.qq.com",
+        "dnf.qq.com",
+        "speed.qq.com",
+        "qzone.qq.com",
+        "game.gtimg.cn",
+        "gamedownload.qq.com",
+        "gameapi.163.com",
+        "netease.com",
+        "163.com",
+        "yys.163.com",
+        "onmyoji.netease.com",
+        "mihoyo.com",
+        "hoyoverse.com",
+        "yuanshen.com",
+        "genshin.hoyoverse.com",
+        "honkaiimpact3.com",
+        "starrail.com",
+        "zenlesszonezero.com",
+        "lilithgames.com",
+        "farlightgames.com",
+        "moonton.com",
+        "mobilelegends.com",
+        "supercell.com",
+        "clashofclans.com",
+        "pubgmobile.com",
+        "garena.com",
+        "riotgames.com",
+        "leagueoflegends.com",
+        "valorant.com"
+      ]
+    },
+    "game_live": {
+      "name": "游戏直播",
+      "domains": [
+        "douyu.com",
+        "huya.com",
+        "twitch.tv",
+        "bilibili.com",
+        "live.bilibili.com",
+        "game.bilibili.com"
+      ]
+    },
+    "game_download": {
+      "name": "游戏下载",
+      "domains": [
+        "apkcombo.com",
+        "apkpure.com",
+        "apkmirror.com",
+        "coolapk.com",
+        "wandoujia.com",
+        "shouji.baidu.com",
+        "appchina.com"
+      ]
+    },
+    "game_community": {
+      "name": "游戏社区",
+      "domains": [
+        "nga.cn",
+        "bbs.nga.cn",
+        "tieba.baidu.com",
+        "reddit.com",
+        "discord.com",
+        "discordapp.com",
+        "discord.gg"
+      ]
+    }
+  }
+}

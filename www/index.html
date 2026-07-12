@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏拦截 - AX3 Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>游戏拦截</h1>
+            <p class="subtitle">华为路由 AX3 Pro new · 禁止游戏 App 和网站访问</p>
+        </header>
+
+        <section class="card status-card">
+            <div class="status-row">
+                <span class="status-label">拦截状态</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggleEnabled" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="status-info">
+                <div class="stat">
+                    <span class="stat-value" id="domainCount">0</span>
+                    <span class="stat-label">拦截域名</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="appCount">0</span>
+                    <span class="stat-label">拦截 App</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="rulesStatus">-</span>
+                    <span class="stat-label">规则状态</span>
+                </div>
+            </div>
+        </section>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="apps">游戏 App</button>
+            <button class="tab" data-tab="categories">网站分类</button>
+            <button class="tab" data-tab="domains">自定义域名</button>
+            <button class="tab" data-tab="settings">设置</button>
+        </nav>
+
+        <section class="tab-content active" id="tab-apps">
+            <div class="card">
+                <h2>游戏 App 拦截</h2>
+                <p class="hint">通过拦截游戏 App 的联网域名实现阻断，覆盖主流手游和端游</p>
+                <div id="appList" class="item-list"></div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="tab-categories">
+            <div class="card">
+                <h2>游戏网站分类</h2>
+                <p class="hint">按分类批量拦截游戏平台、直播、下载站等网站</p>
+                <div id="categoryList" class="item-list"></div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="tab-domains">
+            <div class="card">
+                <h2>自定义域名黑名单</h2>
+                <div class="add-domain">
+                    <input type="text" id="domainInput" placeholder="输入域名，如 game.example.com">
+                    <button id="addDomainBtn" class="btn btn-primary">添加</button>
+                </div>
+                <div id="domainList" class="domain-list"></div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="tab-settings">
+            <div class="card">
+                <h2>拦截设置</h2>
+                <div class="setting-item">
+                    <span>拦截游戏网站</span>
+                    <label class="switch">
+                        <input type="checkbox" id="blockWebsites" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>拦截游戏 App</span>
+                    <label class="switch">
+                        <input type="checkbox" id="blockApps" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>拦截所有设备</span>
+                    <label class="switch">
+                        <input type="checkbox" id="blockAllDevices" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <p class="hint">关闭"拦截所有设备"后，可指定 MAC 地址定向拦截（需通过 API 配置）</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>游戏拦截插件 v1.0.0 · 管理端口 22880</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="js/app.js?v=1"></script>
+</body>
+</html>
