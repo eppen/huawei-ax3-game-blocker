@@ -1,0 +1,9 @@
+{
+  "applicationId": "com.huawei.gameblocker",
+  "applicationName": "游戏拦截",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "apiBasePath": "/api/gameblocker",
+  "webPort": 22880,
+  "description": "禁止访问游戏相关 App 和网站"
+}

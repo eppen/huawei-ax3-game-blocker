@@ -1,8 +1,10 @@
 package com.huawei.gameblocker;
 
-import com.huawei.gameblocker.api.GameBlockerRESTService;
+import com.huawei.gameblocker.api.ApiRequestHandler;
 import com.huawei.gameblocker.config.GameBlockerConfig;
 import com.huawei.gameblocker.filter.GameRuleEngine;
+import com.huawei.gameblocker.platform.OsgiRouterServiceAdapter;
+import com.huawei.gameblocker.platform.PlatformBootstrap;
 import com.huawei.gameblocker.service.BlockerService;
 import com.huawei.gameblocker.util.HttpServer;
 import org.osgi.framework.BundleActivator;
@@ -12,8 +14,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * 游戏拦截插件入口
- * 适配华为路由 AX3 Pro new (OpenEE + OSGI)
+ * 游戏拦截插件入口，按 OpenEE 规范接入 RouterService / HiLink REST / HttpService。
  */
 public class Activator implements BundleActivator {
 
@@ -22,7 +23,7 @@ public class Activator implements BundleActivator {
 
     private BlockerService blockerService;
     private HttpServer httpServer;
-    private GameBlockerRESTService restService;
+    private PlatformBootstrap platformBootstrap;
 
     @Override
     public void start(BundleContext context) {
@@ -30,20 +31,25 @@ public class Activator implements BundleActivator {
 
         try {
             GameBlockerConfig config = GameBlockerConfig.load();
-            GameRuleEngine ruleEngine = new GameRuleEngine(config);
+            OsgiRouterServiceAdapter routerServiceAdapter = new OsgiRouterServiceAdapter(context);
+            GameRuleEngine ruleEngine = new GameRuleEngine(routerServiceAdapter);
             blockerService = new BlockerService(config, ruleEngine);
 
             if (config.isEnabled()) {
                 blockerService.applyRules();
             }
 
-            restService = new GameBlockerRESTService(blockerService, config);
-            restService.register(context);
+            ApiRequestHandler apiHandler = new ApiRequestHandler(blockerService, config);
+            platformBootstrap = new PlatformBootstrap(apiHandler, context);
+            platformBootstrap.start(context);
 
-            httpServer = new HttpServer(WEB_PORT, blockerService);
+            httpServer = new HttpServer(WEB_PORT, apiHandler);
             httpServer.start();
 
-            LOG.info("游戏拦截插件已启动，管理界面端口: " + WEB_PORT);
+            LOG.info("游戏拦截插件已启动"
+                    + " | 后端: " + ruleEngine.getRouterBackend()
+                    + " | 本地管理: http://<路由器IP>:" + WEB_PORT
+                    + " | HiLink H5: " + PlatformBootstrap.H5_ALIAS);
         } catch (Exception e) {
             LOG.log(Level.SEVERE, "游戏拦截插件启动失败", e);
         }
@@ -56,8 +62,8 @@ public class Activator implements BundleActivator {
         if (httpServer != null) {
             httpServer.shutdown();
         }
-        if (restService != null) {
-            restService.unregister(context);
+        if (platformBootstrap != null) {
+            platformBootstrap.stop();
         }
         if (blockerService != null) {
             blockerService.removeRules();

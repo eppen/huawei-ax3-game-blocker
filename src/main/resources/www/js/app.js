@@ -1,7 +1,8 @@
 (function () {
     'use strict';
 
-    var API_BASE = '';
+    var HILINK_API_PREFIX = '/api/gameblocker';
+    var API_BASE = detectApiBase();
 
     var state = {
         enabled: true,
@@ -10,8 +11,44 @@
         customDomains: []
     };
 
+    function detectApiBase() {
+        if (window.location.pathname.indexOf('/gameblocker') === 0) {
+            return '';
+        }
+        return '';
+    }
+
+    function buildApiPath(path) {
+        if (isHiLinkRuntime()) {
+            return HILINK_API_PREFIX + path.replace(/^\/api/, '');
+        }
+        return path;
+    }
+
+    function isHiLinkRuntime() {
+        return !!(window.hilink || window.HiLink || window.smartHome);
+    }
+
     function api(method, path, body) {
-        return fetch(API_BASE + path, {
+        var requestPath = buildApiPath(path);
+
+        if (window.hilink && typeof window.hilink.request === 'function') {
+            return new Promise(function (resolve, reject) {
+                window.hilink.request({
+                    method: method,
+                    url: requestPath,
+                    data: body || {},
+                    success: function (res) {
+                        resolve(typeof res === 'string' ? JSON.parse(res) : res);
+                    },
+                    fail: function (err) {
+                        reject(err);
+                    }
+                });
+            });
+        }
+
+        return fetch(API_BASE + requestPath, {
             method: method,
             headers: body ? { 'Content-Type': 'application/json' } : {},
             body: body ? JSON.stringify(body) : null
@@ -30,6 +67,11 @@
         document.getElementById('toggleEnabled').checked = data.enabled;
         document.getElementById('domainCount').textContent = data.blockedDomainCount || 0;
         document.getElementById('rulesStatus').textContent = data.rulesApplied ? '已生效' : '未生效';
+
+        var backend = document.getElementById('routerBackend');
+        if (backend) {
+            backend.textContent = data.routerBackend || '-';
+        }
 
         var blockedApps = state.apps.filter(function (a) { return a.blocked; }).length;
         document.getElementById('appCount').textContent = blockedApps || '-';

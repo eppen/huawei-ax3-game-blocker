@@ -1,16 +1,27 @@
 package com.huawei.gameblocker.util;
 
-import com.huawei.gameblocker.service.BlockerService;
+import com.huawei.gameblocker.api.ApiRequestHandler;
 
 import javax.activation.MimetypesFileTypeMap;
-import java.io.*;
-import java.net.*;
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * 轻量 HTTP 服务器，提供管理界面和 API
+ * 本地 HTTP 服务：Debug 直连管理入口，与 HiLink REST / HttpService 并存。
  */
 public class HttpServer extends Thread {
 
@@ -25,13 +36,13 @@ public class HttpServer extends Thread {
     }
 
     private final int port;
-    private final BlockerService blockerService;
+    private final ApiRequestHandler apiHandler;
     private ServerSocket serverSocket;
     private volatile boolean running = true;
 
-    public HttpServer(int port, BlockerService blockerService) {
+    public HttpServer(int port, ApiRequestHandler apiHandler) {
         this.port = port;
-        this.blockerService = blockerService;
+        this.apiHandler = apiHandler;
         setName("GameBlocker-HttpServer");
         setDaemon(true);
     }
@@ -98,7 +109,12 @@ public class HttpServer extends Thread {
 
             OutputStream out = socket.getOutputStream();
 
-            if (path.startsWith("/api/")) {
+            if ("OPTIONS".equalsIgnoreCase(method)) {
+                writeResponse(out, 204, "text/plain", "");
+                return;
+            }
+
+            if (path.startsWith("/api/") || path.startsWith(ApiRequestHandler.HILINK_API_PREFIX)) {
                 handleApi(out, method, path, body.toString());
             } else {
                 serveStatic(out, path);
@@ -109,9 +125,7 @@ public class HttpServer extends Thread {
     }
 
     private void handleApi(OutputStream out, String method, String path, String body) throws IOException {
-        com.huawei.gameblocker.api.GameBlockerRESTService api =
-                new com.huawei.gameblocker.api.GameBlockerRESTService(blockerService, blockerService.getConfig());
-        String response = api.handleRequest(method, path, body);
+        String response = apiHandler.handleRequest(method, path, body);
         writeResponse(out, 200, "application/json", response);
     }
 
@@ -163,7 +177,17 @@ public class HttpServer extends Thread {
     }
 
     private void writeResponse(OutputStream out, int status, String contentType, byte[] body) throws IOException {
-        String statusText = status == 200 ? "OK" : status == 404 ? "Not Found" : "Error";
+        String statusText;
+        if (status == 200) {
+            statusText = "OK";
+        } else if (status == 204) {
+            statusText = "No Content";
+        } else if (status == 404) {
+            statusText = "Not Found";
+        } else {
+            statusText = "Error";
+        }
+
         String header = "HTTP/1.1 " + status + " " + statusText + "\r\n" +
                 "Content-Type: " + contentType + "; charset=utf-8\r\n" +
                 "Content-Length: " + body.length + "\r\n" +

@@ -112,6 +112,7 @@ public class BlockerService {
         status.put("blockAllDevices", config.isBlockAllDevices());
         status.put("blockedDomainCount", ruleEngine.getBlockedDomainCount(config));
         status.put("customDomainCount", config.getCustomDomains().size());
+        status.put("routerBackend", ruleEngine.getRouterBackend());
         return status;
     }
 

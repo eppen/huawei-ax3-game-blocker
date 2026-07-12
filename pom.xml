@@ -79,6 +79,8 @@
                             org.osgi.service.http;version="[1.2,2)";resolution:=optional,
                             com.huawei.hilink.rest;resolution:=optional,
                             com.huawei.hilink.coreapi;resolution:=optional,
+                            com.huawei.hilink.routerservice;resolution:=optional,
+                            com.huawei.hilink.coreapi.routerservice;resolution:=optional,
                             *
                         </Import-Package>
                     </instructions>
@@ -86,4 +88,30 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>with-hilink-sdk</id>
+            <dependencies>
+                <dependency>
+                    <groupId>com.huawei.hilink</groupId>
+                    <artifactId>hilink-coreapi</artifactId>
+                    <version>1.0.0</version>
+                    <scope>provided</scope>
+                </dependency>
+                <dependency>
+                    <groupId>com.huawei.hilink</groupId>
+                    <artifactId>hilink-rest</artifactId>
+                    <version>1.0.0</version>
+                    <scope>provided</scope>
+                </dependency>
+                <dependency>
+                    <groupId>com.huawei.hilink</groupId>
+                    <artifactId>hilink-openapi</artifactId>
+                    <version>1.0.0</version>
+                    <scope>provided</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
 </project>
