@@ -54,7 +54,7 @@
       "id": "egg_party",
       "name": "蛋仔派对",
       "package": "com.netease.party",
-      "domains": ["party.163.com", "netease.com"]
+      "domains": ["party.163.com", "game.163.com", "gameapi.163.com", "netease.com"]
     },
     {
       "id": "identity_v",
